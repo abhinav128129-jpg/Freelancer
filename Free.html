@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Abhinav — Freelance Video Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #000;
+      --text-color: #fff;
+      --accent-color: #8b5cf6;
+      --highlight-color: #ffeb3b; /* Yellow color */
+    }
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      background: rgba(0,0,0,0.85);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 1.6rem;
+      color: var(--accent-color);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    header h1:hover {
+      color: #b794f6;
+    }
+    header nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    header nav a:hover {
+      color: var(--accent-color);
+    }
+    .hero {
+      text-align: center;
+      padding: 6rem 1rem;
+      background: linear-gradient(to bottom right, #000, #1a0b2e);
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      color: var(--accent-color);
+    }
+    .hero p {
+      margin: 1rem auto;
+      max-width: 600px;
+      font-size: 1.1rem;
+    }
+    .btn {
+      background-color: var(--accent-color);
+      border: none;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      margin-left: 0.5rem;
+    }
+    .btn:hover {
+      background-color: #a78bfa;
+      transform: scale(1.05);
+    }
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    #about h1 {
+      color: var(--highlight-color); /* Makes About Me yellow */
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: #111;
+      border-radius: 1rem;
+      padding: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid #222;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="nameClick">Abhinav</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <button class="btn" id="myWorkBtn">My Work</button>
+      <button class="btn" id="hireBtn">Hire Me</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Hi, I’m Abhinav</h2>
+    <p>A passionate freelance video editor who transforms raw clips into stunning visuals that tell a story.</p>
+    <button class="btn" id="hireHero">Hire Me</button>
+  </section>
+
+  <section id="about">
+    <h1>About Me</h1>
+    <p>I’m a creative video editor who loves making cinematic edits, smooth transitions, and clean storytelling. If you have a dream, then give it huge wings so no one can drag you down again. Let’s make your content shine!</p>
+  </section>
+
+  <section id="projects">
+    <h2>Testimonials</h2>
+    <div class="Projects">
+      <div class="card">"Abhinav completely transformed my raw footage into a cinematic masterpiece. His attention to detail and sense of timing are just incredible!"
+— Riya Sharma, YouTuber</div>
+      <div class="card">"Professional, fast, and super talented. Abhinav turned my short clips into a stunning Instagram reel that blew up!"
+— Neha Patel, Influencer</div>
+      <div class="card">"Abhinav’s edits added emotion and depth to my brand video. Highly recommend him if you want quality and creativity!"
+— Karan Gupta, Entrepreneur</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Let’s collaborate! Reach out through my Instagram.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Abhinav — Freelance Video Editor</p>
+  </footer>
+
+  <script>
+    const instagramUrl = "https://www.instagram.com/_not_editer";
+
+    // Hire Me buttons open Instagram
+    const hireBtn = document.getElementById('hireBtn');
+    const hireHero = document.getElementById('hireHero');
+    function openInstagram() {
+      window.open(instagramUrl, "_blank");
+    }
+    if (hireBtn) hireBtn.addEventListener('click', openInstagram);
+    if (hireHero) hireHero.addEventListener('click', openInstagram);
+
+    // Clicking on 'Abhinav' name opens Instagram
+    const nameClick = document.getElementById('nameClick');
+    if (nameClick) nameClick.addEventListener('click', openInstagram);
+
+    // My Work button opens Instagram
+    const myWorkBtn = document.getElementById('myWorkBtn');
+    if (myWorkBtn) myWorkBtn.addEventListener('click', openInstagram);
+  </script>
+</body>
+</html>
